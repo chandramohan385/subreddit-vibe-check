@@ -6,6 +6,7 @@ import SearchBar from "../SearchBar";
 import VibeScoreBoard from '../VibeScoreBoard'
 import SentimentChart from '../SentimentChart'
 import AllPosts from "../AllPosts"
+import samplePosts from "../../samplePosts"
 
 
 const analyzer = new Sentiment();
@@ -26,11 +27,47 @@ class SubRedditVibeChecker extends Component {
         negativeCount: 0,
         neutralCount: 0,
         isLoading: false,
-        errorMessage: ""
+        errorMessage: "",
+        serviceDown: false,
+        isSample: false
     }
 
     updateSearch = (event) => {
         this.setState({ searchInput: event.target.value, errorMessage: "" })
+    }
+
+    showPosts = (rawPosts, isSample = false) => {
+        const posts = rawPosts.map(post => {
+            const sentimentResult = analyzer.analyze(post.title);
+            return {
+                title: post.title,
+                score: post.score,
+                author: post.author,
+                url: `https://www.reddit.com${post.permalink}`,
+                numComments: post.num_comments,
+                id: post.id,
+                sentiment: sentimentResult.score,
+                sentimentLabel: getSentimentLabel(sentimentResult.score)
+            };
+        });
+
+        const avgSentiment = posts.reduce((sum, p) => sum + p.sentiment, 0) / posts.length;
+        const positiveCount = posts.filter(p => p.sentimentLabel === "Positive").length;
+        const negativeCount = posts.filter(p => p.sentimentLabel === "Negative").length;
+        const neutralCount = posts.filter(p => p.sentimentLabel === "Neutral").length;
+
+        this.setState({ 
+            postList: posts, 
+            avgSentiment, 
+            positiveCount, 
+            negativeCount, 
+            neutralCount, 
+            isLoading: false, 
+            searchInput: "",
+            errorMessage: "",
+            serviceDown: false,
+            isSample
+        });
     }
 
     onSearchSubmit = async (event) => {
@@ -42,9 +79,9 @@ class SubRedditVibeChecker extends Component {
             return;
         }
 
-        const apiUrl = `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${trimmedInput}&limit=50&sort=desc`;
+        const apiUrl = `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(trimmedInput)}&limit=50&sort=desc`;
 
-        this.setState({ isLoading: true, errorMessage: "", postList: [], avgSentiment: null });
+        this.setState({ isLoading: true, errorMessage: "", serviceDown: false, postList: [], avgSentiment: null });
         try {
             const response = await fetch(apiUrl);
             if (!response.ok) {
@@ -61,53 +98,36 @@ class SubRedditVibeChecker extends Component {
                 return;
             }
 
-            const posts = data.data.map(post => {
-                const sentimentResult = analyzer.analyze(post.title);
-                return {
-                    title: post.title,
-                    score: post.score,
-                    author: post.author,
-                    url: `https://www.reddit.com${post.permalink}`,
-                    numComments: post.num_comments,
-                    id: post.id,
-                    sentiment: sentimentResult.score,
-                    sentimentLabel: getSentimentLabel(sentimentResult.score)
-                };
-            });
-
-            const avgSentiment = posts.reduce((sum, p) => sum + p.sentiment, 0) / posts.length;
-            const positiveCount = posts.filter(p => p.sentimentLabel === "Positive").length;
-            const negativeCount = posts.filter(p => p.sentimentLabel === "Negative").length;
-            const neutralCount = posts.filter(p => p.sentimentLabel === "Neutral").length;
-
-            this.setState({ 
-                postList: posts, 
-                avgSentiment, 
-                positiveCount, 
-                negativeCount, 
-                neutralCount, 
-                isLoading: false, 
-                searchInput: "",
-                errorMessage: ""
-            });
+            this.showPosts(data.data);
         } catch (error) {
             console.error("Fetch failed:", error);
             this.setState({ 
                 isLoading: false, 
-                errorMessage: "Failed to fetch posts. Please check the subreddit name or try again later." 
+                serviceDown: true,
+                errorMessage: "The Reddit data service is not responding. Try again later, or view a demo with sample posts."
             });
         }
     }
 
     render() {
-        const { searchInput, postList, avgSentiment, positiveCount, negativeCount, neutralCount, isLoading, errorMessage } = this.state
+        const { searchInput, postList, avgSentiment, positiveCount, negativeCount, neutralCount, isLoading, errorMessage, serviceDown, isSample } = this.state
         return (
             <>
                 <SearchBar onChangeSearch={this.updateSearch} searchInput={searchInput} onSearchSubmit={this.onSearchSubmit} />
                 {errorMessage && (
                     <div style={{ color: "#ef4444", textAlign: "center", margin: "15px 0", fontWeight: "600" }}>
                         {errorMessage}
+                        {serviceDown && (
+                            <div>
+                                <button type="button" className="sample-button" onClick={() => this.showPosts(samplePosts, true)}>
+                                    View sample posts
+                                </button>
+                            </div>
+                        )}
                     </div>
+                )}
+                {isSample && !isLoading && !errorMessage && postList.length > 0 && (
+                    <p className="sample-note" role="status">Sample data: these are not real Reddit posts.</p>
                 )}
                 {isLoading && (
                     <div className="loader-wrapper">

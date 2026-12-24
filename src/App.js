@@ -5,7 +5,7 @@ function App() {
   return (
     <div className="App">
       <h1 className="app-title">📡 Subreddit Vibe Check</h1>
-      <p className="app-subtitle">Analyze the sentiment of any subreddit's top posts</p>
+      <p className="app-subtitle">Analyze the sentiment of any subreddit's latest posts</p>
       <SubRedditVibeChecker />
     </div>
   );

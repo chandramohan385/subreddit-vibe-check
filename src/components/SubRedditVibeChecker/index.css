@@ -8,3 +8,19 @@
     justify-content: center;
     align-items: center;
 }
+
+.sample-button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: 1px solid #6366f1;
+    border-radius: 8px;
+    background: transparent;
+    color: #c7d2fe;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sample-note {
+    text-align: center;
+    color: #fbbf24;
+}
