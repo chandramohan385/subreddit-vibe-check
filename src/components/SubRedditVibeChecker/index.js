@@ -6,7 +6,8 @@ import SearchBar from "../SearchBar";
 import VibeScoreBoard from '../VibeScoreBoard'
 import SentimentChart from '../SentimentChart'
 import AllPosts from "../AllPosts"
-import samplePosts from "../../samplePosts"
+import savedPosts from "../../savedPosts"
+import fetchPosts from "../../fetchPosts"
 
 
 const analyzer = new Sentiment();
@@ -15,6 +16,18 @@ const getSentimentLabel = (score) => {
     if (score > 2) return "Positive";
     if (score < -2) return "Negative";
     return "Neutral";
+};
+
+
+const formatDate = (seconds) => new Date(seconds * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+// "8 Oct 2026 to 13 Oct 2026", so visitors can see how recent the posts are
+const getDateRange = (posts) => {
+    const times = posts.map(post => Number(post.created_utc)).filter(Boolean);
+    if (times.length === 0) return "";
+    const oldest = formatDate(Math.min(...times));
+    const newest = formatDate(Math.max(...times));
+    return oldest === newest ? newest : `${oldest} to ${newest}`;
 };
 
 
@@ -28,15 +41,17 @@ class SubRedditVibeChecker extends Component {
         neutralCount: 0,
         isLoading: false,
         errorMessage: "",
-        serviceDown: false,
-        isSample: false
+        savedName: "",
+        dateRange: ""
     }
+
+    latestSearch = 0
 
     updateSearch = (event) => {
         this.setState({ searchInput: event.target.value, errorMessage: "" })
     }
 
-    showPosts = (rawPosts, isSample = false) => {
+    showPosts = (rawPosts, savedName = "") => {
         const posts = rawPosts.map(post => {
             const sentimentResult = analyzer.analyze(post.title);
             return {
@@ -65,31 +80,32 @@ class SubRedditVibeChecker extends Component {
             isLoading: false, 
             searchInput: "",
             errorMessage: "",
-            serviceDown: false,
-            isSample
+            savedName,
+            dateRange: getDateRange(rawPosts)
         });
+    }
+
+    showSaved = (name) => {
+        this.latestSearch += 1; // ignore any search still running
+        this.showPosts(savedPosts[name], name);
     }
 
     onSearchSubmit = async (event) => {
         event.preventDefault();
-        const trimmedInput = this.state.searchInput.trim();
+        const trimmedInput = this.state.searchInput.trim().replace(/^\/?r\//i, "");
         
         if (!trimmedInput) {
             this.setState({ errorMessage: "Please enter a valid subreddit name." });
             return;
         }
 
-        const apiUrl = `https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=${encodeURIComponent(trimmedInput)}&limit=50&sort=desc`;
-
-        this.setState({ isLoading: true, errorMessage: "", serviceDown: false, postList: [], avgSentiment: null });
+        const searchId = ++this.latestSearch;
+        this.setState({ isLoading: true, errorMessage: "", postList: [], avgSentiment: null });
         try {
-            const response = await fetch(apiUrl);
-            if (!response.ok) {
-                throw new Error(`API returned status: ${response.status}`);
-            }
-            const data = await response.json();
-            
-            if (!data.data || data.data.length === 0) {
+            const posts = await fetchPosts(trimmedInput);
+            if (searchId !== this.latestSearch) return; // a newer search has started
+
+            if (posts.length === 0) {
                 this.setState({ 
                     isLoading: false, 
                     errorMessage: `No posts found for r/${trimmedInput}.`,
@@ -98,36 +114,39 @@ class SubRedditVibeChecker extends Component {
                 return;
             }
 
-            this.showPosts(data.data);
+            this.showPosts(posts);
         } catch (error) {
+            if (searchId !== this.latestSearch) return;
             console.error("Fetch failed:", error);
+            const savedName = Object.keys(savedPosts).find(name => name.toLowerCase() === trimmedInput.toLowerCase());
+            if (savedName) {
+                this.showSaved(savedName);
+                return;
+            }
             this.setState({ 
                 isLoading: false, 
-                serviceDown: true,
-                errorMessage: "The Reddit data service is not responding. Try again later, or view a demo with sample posts."
+                errorMessage: "The free Reddit data services are not responding. Try again later, or pick a saved subreddit above."
             });
         }
     }
 
     render() {
-        const { searchInput, postList, avgSentiment, positiveCount, negativeCount, neutralCount, isLoading, errorMessage, serviceDown, isSample } = this.state
+        const { searchInput, postList, avgSentiment, positiveCount, negativeCount, neutralCount, isLoading, errorMessage, savedName, dateRange } = this.state
         return (
             <>
                 <SearchBar onChangeSearch={this.updateSearch} searchInput={searchInput} onSearchSubmit={this.onSearchSubmit} />
+                <div className="saved-picker">
+                    <span>Saved examples:</span>
+                    {Object.keys(savedPosts).map(name => (
+                        <button key={name} type="button" className="saved-button" onClick={() => this.showSaved(name)}>
+                            r/{name}
+                        </button>
+                    ))}
+                </div>
                 {errorMessage && (
                     <div style={{ color: "#ef4444", textAlign: "center", margin: "15px 0", fontWeight: "600" }}>
                         {errorMessage}
-                        {serviceDown && (
-                            <div>
-                                <button type="button" className="sample-button" onClick={() => this.showPosts(samplePosts, true)}>
-                                    View sample posts
-                                </button>
-                            </div>
-                        )}
                     </div>
-                )}
-                {isSample && !isLoading && !errorMessage && postList.length > 0 && (
-                    <p className="sample-note" role="status">Sample data: these are not real Reddit posts.</p>
                 )}
                 {isLoading && (
                     <div className="loader-wrapper">
@@ -137,7 +156,13 @@ class SubRedditVibeChecker extends Component {
                             color="#6366f1"
                             visible={true}
                         />
+                        <p className="loading-note">Fetching posts. This can take up to 40 seconds.</p>
                     </div>
+                )}
+                {!isLoading && !errorMessage && dateRange && (
+                    <p className="loading-note" role="status">
+                        {postList.length} {savedName && "saved "}{postList.length === 1 ? "post" : "posts"}{savedName && ` in r/${savedName}`} from {dateRange}
+                    </p>
                 )}
                 {!isLoading && !errorMessage && <VibeScoreBoard avgSentiment={avgSentiment} />}
                 {!isLoading && !errorMessage && <SentimentChart positive={positiveCount} negative={negativeCount} neutral={neutralCount} total={postList.length} />}

@@ -1,0 +1,394 @@
+[
+ {
+  "id": "1x4ue6j",
+  "title": "Passmint - Apple Wallet and Google Wallet passes from any JS runtime, using only Web Crypto",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x4ue6j/passmint_apple_wallet_and_google_wallet_passes/",
+  "created_utc": 1791891797
+ },
+ {
+  "id": "1x4tvfm",
+  "title": "I built a real-time multiplayer drawing game (InkLink) using React and modern web tech—here is how it works and what I learned",
+  "score": 0,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x4tvfm/i_built_a_realtime_multiplayer_drawing_game/",
+  "created_utc": 1791890100
+ },
+ {
+  "id": "1x4sjf5",
+  "title": "JavaScript for Beginners: A Complete Guide to Building Interactive Websites",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x4sjf5/javascript_for_beginners_a_complete_guide_to/",
+  "created_utc": 1791885511
+ },
+ {
+  "id": "1x4rn91",
+  "title": ".co.uk/ and .co.uk/index.html appear different depending on route taken",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x4rn91/couk_and_coukindexhtml_appear_different_depending/",
+  "created_utc": 1791882062
+ },
+ {
+  "id": "1x4r31f",
+  "title": "How we made JavaScript analyzer understand control flow",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x4r31f/how_we_made_javascript_analyzer_understand/",
+  "created_utc": 1791879812
+ },
+ {
+  "id": "1x4a0ou",
+  "title": "I built a 3D note highway for Guitar Pro tabs in about 70 kB of plain JavaScript (no framework, no runtime deps)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x4a0ou/i_built_a_3d_note_highway_for_guitar_pro_tabs_in/",
+  "created_utc": 1791830257
+ },
+ {
+  "id": "1x48ht8",
+  "title": "Mutative v2  - better immutability and faster immutable updates",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x48ht8/mutative_v2_better_immutability_and_faster/",
+  "created_utc": 1791826918
+ },
+ {
+  "id": "1x460pl",
+  "title": "Click tracking without a links table, the token is the url plus an HMAC",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x460pl/click_tracking_without_a_links_table_the_token_is/",
+  "created_utc": 1791821450
+ },
+ {
+  "id": "1x3zi06",
+  "title": "Multi-window web apps without syncing state: one SharedWorker, windows only render",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x3zi06/multiwindow_web_apps_without_syncing_state_one/",
+  "created_utc": 1791804944
+ },
+ {
+  "id": "1x3yqkb",
+  "title": "Tool to reverse-engineer a PRD and open questions from an undocumented TS/JS repo?",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x3yqkb/tool_to_reverseengineer_a_prd_and_open_questions/",
+  "created_utc": 1791802397
+ },
+ {
+  "id": "1x3xc5t",
+  "title": "xuan – a 6 MB Node-compatible JavaScript runtime for IoT/edge, ~5 ms cold start",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x3xc5t/xuan_a_6_mb_nodecompatible_javascript_runtime_for/",
+  "created_utc": 1791797285
+ },
+ {
+  "id": "1x3v007",
+  "title": "How can a web app apply Web Audio API filters to YouTube audio without getting blocked?",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x3v007/how_can_a_web_app_apply_web_audio_api_filters_to/",
+  "created_utc": 1791788333
+ },
+ {
+  "id": "1x3slxz",
+  "title": "JavaScript & Angular Days Berlin",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x3slxz/javascript_angular_days_berlin/",
+  "created_utc": 1791779791
+ },
+ {
+  "id": "1x3l37v",
+  "title": "I spent almost 3 years porting Paint.NET from C# to JavaScript",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x3l37v/i_spent_almost_3_years_porting_paintnet_from_c_to/",
+  "created_utc": 1791756841
+ },
+ {
+  "id": "1x3hpdj",
+  "title": "[AskJS] Claude Code mod: practice typing while Claude works",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x3hpdj/askjs_claude_code_mod_practice_typing_while/",
+  "created_utc": 1791748337
+ },
+ {
+  "id": "1x3gblh",
+  "title": "practice typing while Claude works",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x3gblh/practice_typing_while_claude_works/",
+  "created_utc": 1791745017
+ },
+ {
+  "id": "1x37feo",
+  "title": "I worked 4 years as a train conductor at a hump yard — so I made a browser game about my old job",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x37feo/i_worked_4_years_as_a_train_conductor_at_a_hump/",
+  "created_utc": 1791723050
+ },
+ {
+  "id": "1x37cp1",
+  "title": "Why your webhook signature check fails (and the bugs that pass it)",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x37cp1/why_your_webhook_signature_check_fails_and_the/",
+  "created_utc": 1791722825
+ },
+ {
+  "id": "1x36jbc",
+  "title": "I got tired of rewriting webhook signature checks, so I made a zero-dependency library to verify (and send) webhooks for 40+ providers",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x36jbc/i_got_tired_of_rewriting_webhook_signature_checks/",
+  "created_utc": 1791720319
+ },
+ {
+  "id": "1x35mny",
+  "title": "StaleDocs: flag unchanged Markdown docs when JavaScript/TypeScript APIs change",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x35mny/staledocs_flag_unchanged_markdown_docs_when/",
+  "created_utc": 1791717334
+ },
+ {
+  "id": "1x356h0",
+  "title": "48 JavaScript interview questions with full answers, including the implement-it-yourself ones (Promise, bind, debounce)",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x356h0/48_javascript_interview_questions_with_full/",
+  "created_utc": 1791715778
+ },
+ {
+  "id": "1x3552t",
+  "title": "I built a PR check for “the API changed, but the README didn't",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x3552t/i_built_a_pr_check_for_the_api_changed_but_the/",
+  "created_utc": 1791715637
+ },
+ {
+  "id": "1x34u8j",
+  "title": "Lecture 5 - Variables in Javascript | Code With Kislay #coding #javascript",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x34u8j/lecture_5_variables_in_javascript_code_with/",
+  "created_utc": 1791714562
+ },
+ {
+  "id": "1x33lce",
+  "title": "48 JavaScript interview questions with full answers, including the implement-it-yourself ones (Promise, bind, debounce)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x33lce/48_javascript_interview_questions_with_full/",
+  "created_utc": 1791709997
+ },
+ {
+  "id": "1x329ti",
+  "title": "Give me your harshest feedback",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x329ti/give_me_your_harshest_feedback/",
+  "created_utc": 1791705098
+ },
+ {
+  "id": "1x2vc5l",
+  "title": "JavaScript Scanner Website",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x2vc5l/javascript_scanner_website/",
+  "created_utc": 1791681529
+ },
+ {
+  "id": "1x2n0l4",
+  "title": "Client Satisfaction is one of the most Coolest thing in this world...",
+  "score": 0,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x2n0l4/client_satisfaction_is_one_of_the_most_coolest/",
+  "created_utc": 1791658515
+ },
+ {
+  "id": "1x2m1xm",
+  "title": "Parallel JavaScript Runtime",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x2m1xm/parallel_javascript_runtime/",
+  "created_utc": 1791656088
+ },
+ {
+  "id": "1x2emla",
+  "title": "The CLI that scans your project in a fraction of a second.",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x2emla/the_cli_that_scans_your_project_in_a_fraction_of/",
+  "created_utc": 1791636914
+ },
+ {
+  "id": "1x2bz3r",
+  "title": "How JavaScript type coercion breaks == (and the one case where it's still useful)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x2bz3r/how_javascript_type_coercion_breaks_and_the_one/",
+  "created_utc": 1791628231
+ },
+ {
+  "id": "1x2bjx7",
+  "title": "I built Fairyfly: A lightweight JavaScript runtime in Zig",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x2bjx7/i_built_fairyfly_a_lightweight_javascript_runtime/",
+  "created_utc": 1791626639
+ },
+ {
+  "id": "1x28m4r",
+  "title": "Showoff Saturday (October 10, 2026)",
+  "score": 2,
+  "num_comments": 2,
+  "permalink": "/r/javascript/comments/1x28m4r/showoff_saturday_october_10_2026/",
+  "created_utc": 1791615610
+ },
+ {
+  "id": "1x27cmc",
+  "title": "I built a small JavaScript project that suggests what to do based on your mood and available time — looking for feedback",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x27cmc/i_built_a_small_javascript_project_that_suggests/",
+  "created_utc": 1791611049
+ },
+ {
+  "id": "1x24lr5",
+  "title": "Squared the Circle",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x24lr5/squared_the_circle/",
+  "created_utc": 1791601733
+ },
+ {
+  "id": "1x20mlf",
+  "title": "Page Scroll JavaScript (No talking, No AI)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x20mlf/page_scroll_javascript_no_talking_no_ai/",
+  "created_utc": 1791589672
+ },
+ {
+  "id": "1x1tud9",
+  "title": "Do Frameworks Matter Anymore?",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x1tud9/do_frameworks_matter_anymore/",
+  "created_utc": 1791572428
+ },
+ {
+  "id": "1x1gyls",
+  "title": "Are we using too many libraries in modern React development?",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x1gyls/are_we_using_too_many_libraries_in_modern_react/",
+  "created_utc": 1791538567
+ },
+ {
+  "id": "1x1gocw",
+  "title": "I made my first browser extension! (sorry for the self-promo I just wanted to share)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x1gocw/i_made_my_first_browser_extension_sorry_for_the/",
+  "created_utc": 1791537464
+ },
+ {
+  "id": "1x1fxak",
+  "title": "Built a local AI agent workbench with WebGPU CoT reasoning and live code sandbox (Open Source, React 19)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x1fxak/built_a_local_ai_agent_workbench_with_webgpu_cot/",
+  "created_utc": 1791534583
+ },
+ {
+  "id": "1x1e0ct",
+  "title": "I built RipIDE: IDE-like refactoring for agents, powered by TypeScript’s native language server",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x1e0ct/i_built_ripide_idelike_refactoring_for_agents/",
+  "created_utc": 1791527215
+ },
+ {
+  "id": "1x1b6wn",
+  "title": "Como creo un scrip ????? Para Java",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x1b6wn/como_creo_un_scrip_para_java/",
+  "created_utc": 1791517454
+ },
+ {
+  "id": "1x1aobx",
+  "title": "chegou – send files between your phone and PC with one command (npx chegou, scan a QR, done)",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x1aobx/chegou_send_files_between_your_phone_and_pc_with/",
+  "created_utc": 1791515806
+ },
+ {
+  "id": "1x0rfgv",
+  "title": "Two Sum — O(n) Hash Map Approach Explained",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x0rfgv/two_sum_on_hash_map_approach_explained/",
+  "created_utc": 1791467369
+ },
+ {
+  "id": "1x0oddq",
+  "title": "“BANDAR KI DUKAAN😂”🐒 Bandar Bana Dukandaar Aur Bhālu Ban Gaye Customers😂...",
+  "score": 0,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x0oddq/bandar_ki_dukaan_bandar_bana_dukandaar_aur_bhālu/",
+  "created_utc": 1791458603
+ },
+ {
+  "id": "1x0jue8",
+  "title": "Detangle: import cycles and dependency rules for JS/TS, built on oxc (Rust)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x0jue8/detangle_import_cycles_and_dependency_rules_for/",
+  "created_utc": 1791441537
+ },
+ {
+  "id": "1x0hqjh",
+  "title": "I found yet another way to invoke JavaScript functions without parentheses",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x0hqjh/i_found_yet_another_way_to_invoke_javascript/",
+  "created_utc": 1791433991
+ },
+ {
+  "id": "1x04eti",
+  "title": "Componyx.UI: 25+ UI components and data binding for plain HTML, no build step",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1x04eti/componyxui_25_ui_components_and_data_binding_for/",
+  "created_utc": 1791398013
+ },
+ {
+  "id": "1x02062",
+  "title": "160+ JS visualization experiments (open source)",
+  "score": 1,
+  "num_comments": 1,
+  "permalink": "/r/javascript/comments/1x02062/160_js_visualization_experiments_open_source/",
+  "created_utc": 1791392579
+ },
+ {
+  "id": "1wzrht2",
+  "title": "Win11WebOS – An open-source, local-first Windows 11 desktop built in React, Vite, and JS",
+  "score": 1,
+  "num_comments": 0,
+  "permalink": "/r/javascript/comments/1wzrht2/win11webos_an_opensource_localfirst_windows_11/",
+  "created_utc": 1791363004
+ }
+]

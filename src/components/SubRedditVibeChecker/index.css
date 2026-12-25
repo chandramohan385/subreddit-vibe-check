@@ -1,17 +1,23 @@
 .loader-wrapper {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    min-height: 240px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-.sample-button {
-    margin-top: 12px;
-    padding: 10px 18px;
+.saved-picker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+    color: #94a3b8;
+}
+
+.saved-button {
+    padding: 6px 12px;
     border: 1px solid #6366f1;
     border-radius: 8px;
     background: transparent;
@@ -20,7 +26,11 @@
     cursor: pointer;
 }
 
-.sample-note {
+.saved-button:hover {
+    background: #312e81;
+}
+
+.loading-note {
     text-align: center;
-    color: #fbbf24;
+    color: #94a3b8;
 }

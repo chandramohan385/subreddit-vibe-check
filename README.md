@@ -27,7 +27,7 @@ A React web application built for the Full Stack Developer Internship assignment
 
 ## 📌 Note on Data Source / API Choice
 
-To fetch Reddit posts reliably in the browser, this project uses the Arctic Shift API, a free and open Reddit data service.
+To fetch Reddit posts reliably in the browser, this project uses the Arctic Shift API, a free and open Reddit data service. If it is down, the app falls back to PullPush, another public archive, which is slower and whose newest posts can be weeks old. The app shows the date range of the posts it analysed. Four subreddits also have real posts saved in `src/savedPosts`, so the demo works when both services are down.
 
 ---
 
